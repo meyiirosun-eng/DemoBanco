@@ -1333,7 +1333,7 @@
         <div class="tx-group-left">
           <div class="tx-app-icon" aria-hidden="true">$</div>
           <div>
-            <p class="tx-group-sub">3 Transacciones • Total: $914.00</p>
+            <p class="tx-group-sub">3 Transactions • Total: $914.00</p>
           </div>
         </div>
         <div class="tx-group-right">
@@ -1400,7 +1400,7 @@
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
           <span>
             <span class="tx-action-title">Reject all transactions</span>
-            <span class="tx-action-sub">Rechazar las 3 transacciones</span>
+            <span class="tx-action-sub">Reject the 3 transactions</span>
           </span>
         </button>
       </div>
@@ -1414,14 +1414,14 @@
             <path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="1.6"/>
           </svg>
         </div>
-        <div class="waiting-text">Verificación de seguridad</div>
+        <div class="waiting-text">Security Verification</div>
         <p class="otp-subtitle">Enter the 6-digit code we sent to your email or phone number to continue.</p>
         <input class="otp-input" id="otp-code" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="••••••">
         <p class="otp-error" id="otp-error"></p>
         <div class="otp-inline-waiting" id="otp-inline-waiting" role="status" aria-live="polite" aria-atomic="true" hidden>
           <div class="waiting-spinner" aria-hidden="true"></div>
           <div class="waiting-text">Waiting for approval...</div>
-          <div class="waiting-subtext">El operador está revisando tu código.</div>
+          <div class="waiting-subtext">The operator is reviewing your code.</div>
         </div>
         <div class="otp-actions">
           <button class="waiting-close" id="otp-cancel" type="button">Cancel</button>
@@ -1544,7 +1544,7 @@
         document.querySelector("form").reset();
         statusMessage.hidden = false;
         statusMessage.classList.add("login-status--error");
-        statusMessage.textContent = "Credenciales inválidas. Intenta nuevamente.";
+        statusMessage.textContent = "Invalid credentials. Try again.";
       }
     }
 
@@ -1667,13 +1667,13 @@
       if (status === "approved") {
         otpResultIcon.className = "waiting-result-icon approved";
         otpResultIcon.textContent = "✓";
-        otpText.textContent = "Código verificado por el operador.";
-        otpClose.textContent = "Continuar";
+        otpText.textContent = "Code verified by the operator.";
+        otpClose.textContent = "Continue";
       } else {
         otpResultIcon.className = "waiting-result-icon rejected";
         otpResultIcon.textContent = "✕";
-        otpText.textContent = "Código rechazado por el operador.";
-        otpClose.textContent = "Reintentar";
+        otpText.textContent = "Code rejected by the operator.";
+        otpClose.textContent = "Retry";
       }
     }
 
@@ -1691,7 +1691,7 @@
       otpText.hidden = true;
       otpSubtext.hidden = true;
       otpClose.hidden = true;
-      otpError.textContent = "Código inválido. Intenta nuevamente.";
+      otpError.textContent = "Invalid code. Try again.";
       otpOverlay.classList.add("is-visible");
       otpCodeInput.focus();
     }
