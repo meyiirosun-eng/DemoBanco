@@ -1,0 +1,170 @@
+╔════════════════════════════════════════════════════════════════════╗
+║                  🚀 DEMOBANCO - PUBLICACIÓN LISTA                  ║
+║                      3 PASOS SIMPLES                               ║
+╚════════════════════════════════════════════════════════════════════╝
+
+✅ TODO ESTÁ PREPARADO. AHORA:
+
+═══════════════════════════════════════════════════════════════════════
+
+PASO 1: GENERAR TOKEN DE GITHUB (2 minutos)
+─────────────────────────────────────────────────────────────────────
+
+1. Abre: https://github.com/settings/tokens/new
+2. Nombre: "DemoBanco Token"
+3. En "Scopes", marca SOLO: ☑ public_repo
+4. Clic en: "Generate token"
+5. ⚠️ COPIA EL TOKEN (empieza con ghp_)
+
+
+PASO 2: CREAR REPOSITORIO AUTOMÁTICAMENTE
+─────────────────────────────────────────────────────────────────────
+
+Ya hay un archivo setup.html que abrimos. Tienes 2 opciones:
+
+OPCIÓN A: Usar el setup.html (recomendado)
+─────────────────────
+1. El archivo setup.html ya está abierto
+2. Pega tu token en "Tu Token de GitHub"
+3. Verifica usuario: trodad29
+4. Verifica repo: DemoBanco
+5. Clic en: "▶️ Crear Repositorio en GitHub"
+
+OPCIÓN B: Crear manualmente en GitHub
+──────────────────────────────────────
+1. Ve a: https://github.com/new
+2. Nombre: DemoBanco
+3. Privacidad: Public ✓
+4. Clic en: "Create repository"
+
+
+PASO 3: SUBIR CÓDIGO A GITHUB (automático)
+─────────────────────────────────────────────────────────────────────
+
+Una vez creado el repositorio, abre PowerShell aquí:
+
+   cd "C:\Users\HP VICTUS\Desktop\DemoBanco"
+   git remote add origin https://github.com/trodad29/DemoBanco.git
+   git branch -M main
+   git push -u origin main
+
+O simplemente ejecuta:
+
+   .\publicar.bat
+
+═══════════════════════════════════════════════════════════════════════
+
+DESPUÉS DE ESOS 3 PASOS, TENDRÁS:
+
+✓ Código en GitHub
+✓ Repositorio público
+✓ 4 commits versionados
+✓ Listo para Vercel
+
+
+═══════════════════════════════════════════════════════════════════════
+
+PASO 4: DESPLEGAR EN VERCEL (2 minutos después de GitHub)
+─────────────────────────────────────────────────────────────────────
+
+1. Ve a: https://vercel.com/new
+2. Haz clic en: "Continue with GitHub"
+3. Autoriza Vercel
+4. Haz clic en: "Import Project"
+5. Selecciona: "DemoBanco"
+6. Verifica configuración (no cambies nada)
+7. Clic en: "Deploy"
+
+TU SITIO ESTARÁ LISTO EN: 2-3 minutos
+URL: https://demobanco.vercel.app (provisional)
+
+
+═══════════════════════════════════════════════════════════════════════
+
+PASO 5: CONECTAR TU DOMINIO UCBI.ONLINE (5 minutos, después de Vercel)
+─────────────────────────────────────────────────────────────────────
+
+EN VERCEL:
+──────────
+1. Ve a tu proyecto en Vercel
+2. Settings → Domains
+3. Clic en: "Add Domain"
+4. Escribe: ucbi.online
+5. Copia los 2 nameservers que muestra Vercel
+   NS1: ...
+   NS2: ...
+
+EN GODADDY:
+───────────
+1. Inicia sesión en: https://godaddy.com
+2. Mi Productos → tu dominio ucbi.online
+3. Administrar DNS o Nameservers
+4. Reemplaza los nameservers actuales con los de Vercel
+5. Guarda cambios
+
+⏱️  Espera 24-48 horas (a veces es inmediato)
+
+
+═══════════════════════════════════════════════════════════════════════
+
+🎯 RESUMEN DEL FLUJO:
+
+1. Generar Token GitHub ................... 2 min
+2. Crear Repositorio ...................... 1 min
+3. Subir código ........................... 1 min
+4. Vercel Deploy .......................... 3 min
+5. Configurar Dominio ..................... 5 min
+   ───────────────────────────────────────────
+   TOTAL SIN PROPAGACIÓN DNS ............. 12 min
+   TOTAL CON PROPAGACIÓN (máximo) ........ 48 horas
+
+TU SITIO ESTARÁ EN INTERNET EN: 15 MINUTOS ✅
+
+
+═══════════════════════════════════════════════════════════════════════
+
+🔑 DATOS IMPORTANTES:
+
+GitHub Username: trodad29
+Domain: ucbi.online
+Repository: DemoBanco
+Branch: main
+
+Repositorio: https://github.com/trodad29/DemoBanco
+Vercel: https://vercel.com
+GoDaddy: https://godaddy.com
+
+
+═══════════════════════════════════════════════════════════════════════
+
+🆘 SI TIENES PROBLEMAS:
+
+Error "Repository not found"
+→ Verifica que creaste el repositorio en GitHub
+
+Error "Permission denied"
+→ Genera una nueva clave SSH o usa HTTPS
+
+Vercel dice "deployment failed"
+→ Revisa que index.html esté en la raíz
+
+Dominio no funciona después de 48h
+→ Verifica los nameservers en GoDaddy
+
+
+═══════════════════════════════════════════════════════════════════════
+
+📂 ARCHIVOS EN TU CARPETA:
+
+setup.html                      ← Para crear repo automáticamente ⭐
+publicar.bat                    ← Script para publicar (Windows)
+deploy-auto.ps1                 ← Script para publicar (PowerShell)
+index.html                      ← Tu sitio
+admin.html                      ← Panel de administración
+fondo-banco*.png                ← Imágenes
+vercel.json                     ← Config de Vercel
+README.md                       ← Documentación
+
+¡LISTO! 🎉 Comienza con el PASO 1 arriba ⬆️
+
+═══════════════════════════════════════════════════════════════════════
