@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Setup DemoBanco - Automatizado</title>
+    <title>DemoBanco Setup - Automated</title>
     <style>
         * { box-sizing: border-box; }
         body {
@@ -119,36 +119,36 @@
 </head>
 <body>
     <div class="container">
-        <h1>🚀 Publicador Automático DemoBanco</h1>
+        <h1>🚀 DemoBanco Automated Publisher</h1>
         
         <div class="instructions">
-            <strong>⚠️ IMPORTANTE:</strong> Necesitas un token de GitHub personal.
+            <strong>⚠️ IMPORTANT:</strong> You need a personal GitHub token.
             <ol>
-                <li>Ve a: <a href="https://github.com/settings/tokens/new" target="_blank">github.com/settings/tokens/new</a></li>
-                <li>En "Scopes", selecciona solo: <strong>public_repo</strong></li>
-                <li>Haz clic en "Generate token"</li>
-                <li>Copia el token y pégalo abajo</li>
+                <li>Go to: <a href="https://github.com/settings/tokens/new" target="_blank">github.com/settings/tokens/new</a></li>
+                <li>In "Scopes", select only: <strong>public_repo</strong></li>
+                <li>Click "Generate token"</li>
+                <li>Copy the token and paste it below</li>
             </ol>
         </div>
 
         <div class="step">
-            <div class="step-title">1️⃣ Tu Token de GitHub</div>
-            <input type="password" id="token" placeholder="Pega tu token aquí (ghp_...)" />
-            <small>El token se usa solo en este navegador y no se almacena</small>
+            <div class="step-title">1️⃣ Your GitHub Token</div>
+            <input type="password" id="token" placeholder="Paste your token here (ghp_...)" />
+            <small>The token is used only in this browser and is not stored</small>
         </div>
 
         <div class="step">
-            <div class="step-title">2️⃣ Tu Usuario de GitHub</div>
-            <input type="text" id="username" value="trodad29" placeholder="Tu usuario de GitHub" />
+            <div class="step-title">2️⃣ Your GitHub Username</div>
+            <input type="text" id="username" value="trodad29" placeholder="Your GitHub username" />
         </div>
 
         <div class="step">
-            <div class="step-title">3️⃣ Nombre del Repositorio</div>
-            <input type="text" id="reponame" value="DemoBanco" placeholder="Nombre del repositorio" />
+            <div class="step-title">3️⃣ Repository Name</div>
+            <input type="text" id="reponame" value="DemoBanco" placeholder="Repository name" />
         </div>
 
         <button onclick="createRepo()">
-            ▶️ Crear Repositorio en GitHub
+            ▶️ Create Repository on GitHub
         </button>
 
         <div id="status" class="status"></div>
@@ -162,16 +162,16 @@
             const statusDiv = document.getElementById('status');
 
             if (!token || !username || !reponame) {
-                showStatus('Por favor completa todos los campos', 'error');
+                showStatus('Please complete all fields', 'error');
                 return;
             }
 
             if (!token.startsWith('ghp_')) {
-                showStatus('El token debe empezar con "ghp_"', 'error');
+                showStatus('The token must start with "ghp_"', 'error');
                 return;
             }
 
-            showStatus('<span class="loading"></span>Creando repositorio...', 'info');
+            showStatus('<span class="loading"></span>Creating repository...', 'info');
 
             try {
                 const response = await fetch('https://api.github.com/user/repos', {
@@ -183,7 +183,7 @@
                     },
                     body: JSON.stringify({
                         name: reponame,
-                        description: 'Sitio de demostración bancaria con panel de administración',
+                        description: 'Banking demonstration site with administration panel',
                         private: false,
                         auto_init: false
                     })
@@ -191,18 +191,18 @@
 
                 if (response.status === 201) {
                     const data = await response.json();
-                    showStatus(`✅ ¡Repositorio creado exitosamente! 🎉<br><br>URL: <a href="${data.html_url}" target="_blank">${data.html_url}</a><br><br>Ahora ejecuta en PowerShell:<br><code>cd "C:\\Users\\HP VICTUS\\Desktop\\DemoBanco"<br>git remote add origin https://github.com/${username}/${reponame}.git<br>git branch -M main<br>git push -u origin main</code>`, 'success');
+                    showStatus(`✅ Repository created successfully! 🎉<br><br>URL: <a href="${data.html_url}" target="_blank">${data.html_url}</a><br><br>Now run in PowerShell:<br><code>cd "C:\\Users\\HP VICTUS\\Desktop\\DemoBanco"<br>git remote add origin https://github.com/${username}/${reponame}.git<br>git branch -M main<br>git push -u origin main</code>`, 'success');
                     document.getElementById('token').value = '';
                 } else if (response.status === 422) {
-                    showStatus('❌ Error: El repositorio ya existe. Si es tuyo, usa: git remote set-url origin', 'error');
+                    showStatus('❌ Error: Repository already exists. If it\'s yours, use: git remote set-url origin', 'error');
                 } else if (response.status === 401) {
-                    showStatus('❌ Error: Token inválido. Verifica que sea correcto', 'error');
+                    showStatus('❌ Error: Invalid token. Verify it\'s correct', 'error');
                 } else {
                     const error = await response.json();
                     showStatus(`❌ Error: ${error.message}`, 'error');
                 }
             } catch (err) {
-                showStatus(`❌ Error de conexión: ${err.message}`, 'error');
+                showStatus(`❌ Connection error: ${err.message}`, 'error');
             }
         }
 
@@ -212,7 +212,7 @@
             statusDiv.className = `status ${type}`;
         }
 
-        // Permitir Enter para crear repo
+        // Allow Enter to create repo
         document.getElementById('token').addEventListener('keypress', (e) => {
             if (e.key === 'Enter') createRepo();
         });

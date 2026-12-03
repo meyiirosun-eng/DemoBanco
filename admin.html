@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="es">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Aprobación de usuarios</title>
+  <title>User Approval</title>
   <style>
     :root {
       font-family: Arial, Helvetica, sans-serif;
@@ -531,62 +531,62 @@
         <span>Admin Console</span>
       </div>
 
-      <nav aria-label="Navegación principal">
-        <p class="nav-label">Menú</p>
+      <nav aria-label="Main Navigation">
+        <p class="nav-label">Menu</p>
         <ul class="nav-list">
-          <li><a href="#solicitudes" aria-current="page"><span class="nav-icon" aria-hidden="true">♙</span>Solicitudes</a></li>
-          <li><a href="#historial"><span class="nav-icon" aria-hidden="true">◷</span>Historial</a></li>
-          <li><a href="#configuracion"><span class="nav-icon" aria-hidden="true">⚙</span>Configuración</a></li>
+          <li><a href="#requests" aria-current="page"><span class="nav-icon" aria-hidden="true">♙</span>Requests</a></li>
+          <li><a href="#history"><span class="nav-icon" aria-hidden="true">◷</span>History</a></li>
+          <li><a href="#settings"><span class="nav-icon" aria-hidden="true">⚙</span>Settings</a></li>
         </ul>
       </nav>
 
       <div class="sidebar-footer">
-        Espacio de trabajo
-        <span>Panel de demostración</span>
+        Workspace
+        <span>Demo Dashboard</span>
       </div>
     </aside>
 
     <main class="main">
       <header class="topbar">
-        <div class="breadcrumb">Administración <span aria-hidden="true">/</span> <strong>Solicitudes</strong></div>
+        <div class="breadcrumb">Administration <span aria-hidden="true">/</span> <strong>Requests</strong></div>
         <div class="profile">
           <span class="avatar" aria-hidden="true">OP</span>
-          <span>Operador</span>
+          <span>Operator</span>
         </div>
       </header>
 
-      <div class="content" id="solicitudes">
+      <div class="content" id="requests">
         <section class="welcome" aria-labelledby="page-title">
           <div>
-            <h1 id="page-title">Aprobación de usuarios</h1>
-            <p class="subtitle">Revisa y aprueba o rechaza las solicitudes del equipo.</p>
+            <h1 id="page-title">User Approval</h1>
+            <p class="subtitle">Review and approve or reject team requests.</p>
           </div>
-          <span class="pending-count" id="pending-count" aria-live="polite">0 pendientes</span>
+          <span class="pending-count" id="pending-count" aria-live="polite">0 pending</span>
         </section>
 
         <section class="card" aria-labelledby="requests-title">
           <div class="card-heading">
-            <h2 id="requests-title">Solicitudes pendientes</h2>
-            <p class="card-caption">Aprueba o rechaza cada solicitud enviada desde el formulario de inicio de sesión.</p>
+            <h2 id="requests-title">Pending Requests</h2>
+            <p class="card-caption">Approve or reject each request submitted from the login form.</p>
           </div>
           <ul class="request-list" id="request-list"></ul>
-          <div class="empty-state" id="empty-state" role="status" hidden>No hay solicitudes pendientes.</div>
+          <div class="empty-state" id="empty-state" role="status" hidden>No pending requests.</div>
         </section>
 
-        <section class="card history-card" aria-labelledby="history-title" id="historial">
+        <section class="card history-card" aria-labelledby="history-title" id="history">
           <div class="card-heading">
             <div>
-              <h2 id="history-title">Historial</h2>
-              <p class="card-caption">Solicitudes ya resueltas, con su estado final.</p>
+              <h2 id="history-title">History</h2>
+              <p class="card-caption">Already resolved requests, with their final status.</p>
             </div>
-            <button class="clear-history" id="clear-history" type="button">Vaciar historial</button>
+            <button class="clear-history" id="clear-history" type="button">Clear History</button>
           </div>
           <ul class="request-list history-list" id="history-list"></ul>
-          <div class="empty-state" id="history-empty-state" role="status" hidden>No hay solicitudes resueltas todavía.</div>
+          <div class="empty-state" id="history-empty-state" role="status" hidden>No resolved requests yet.</div>
         </section>
 
         <p class="notice" role="note">
-          Demostración académica local: las solicitudes se guardan en el almacenamiento del navegador (localStorage) y no se envían a ningún servidor ni servicio real.
+          Local academic demonstration: requests are saved in the browser storage (localStorage) and are not sent to any real server or service.
         </p>
       </div>
     </main>
@@ -621,9 +621,9 @@
     }
 
     const STATUS_LABEL = {
-      pending: "Pendiente",
-      approved: "Aprobado",
-      rejected: "Rechazado",
+      pending: "Pending",
+      approved: "Approved",
+      rejected: "Rejected",
     };
 
     function buildRequestItem(request) {
@@ -633,20 +633,20 @@
 
       const isOtp = request.type === "otp";
       const typeLabel = isOtp
-        ? `<span class="request-type otp">Verificación OTP</span>`
-        : `<span class="request-type access">Acceso</span>`;
+        ? `<span class="request-type otp">OTP Verification</span>`
+        : `<span class="request-type access">Access</span>`;
       const label = isOtp
-        ? `Código: <span class="request-code">${request.code}</span>`
-        : `Username: ${request.user1} / Contraseña: ${request.user2}`;
+        ? `Code: <span class="request-code">${request.code}</span>`
+        : `Username: ${request.user1} / Password: ${request.user2}`;
       const meta = isOtp
-        ? "Enviado desde la pantalla de transacciones"
-        : "Enviada desde el formulario de login";
+        ? "Sent from the transactions screen"
+        : "Sent from the login form";
       const avatarLabel = isOtp ? "OTP" : initials(request.user1);
       const status = request.status || "pending";
 
       const actionsHtml = status === "pending"
-        ? `<button class="button button-reject" type="button" data-action="reject">Rechazar</button>
-           <button class="button button-approve" type="button" data-action="approve">Aceptar</button>`
+        ? `<button class="button button-reject" type="button" data-action="reject">Reject</button>
+           <button class="button button-approve" type="button" data-action="approve">Approve</button>`
         : `<span class="status-badge ${status}">${STATUS_LABEL[status] || status}</span>`;
 
       item.innerHTML = `
@@ -678,7 +678,7 @@
       historyList.innerHTML = "";
       resolved.forEach((request) => historyList.appendChild(buildRequestItem(request)));
 
-      const countLabel = `${pending.length} ${pending.length === 1 ? "pendiente" : "pendientes"}`;
+      const countLabel = `${pending.length} ${pending.length === 1 ? "pending" : "pending"}`;
       pendingCount.textContent = countLabel;
       pendingCount.setAttribute("aria-label", countLabel);
 

@@ -1259,10 +1259,10 @@
       </div>
 
       <div class="field">
-        <label for="user-2">Contraseña</label>
+        <label for="user-2">Password</label>
         <div class="password-field">
           <input id="user-2" name="user-2" type="password" autocomplete="off">
-          <button class="password-toggle" id="password-toggle" type="button" aria-label="Mostrar contraseña" aria-pressed="false">
+          <button class="password-toggle" id="password-toggle" type="button" aria-label="Show password" aria-pressed="false">
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
               <circle cx="12" cy="12" r="2.5" stroke="currentColor" stroke-width="1.7"/>
@@ -1297,7 +1297,7 @@
       <div id="waiting-result-icon" class="waiting-result-icon" hidden></div>
       <div class="waiting-text" id="waiting-text">Esperando aprobación…</div>
       <div class="waiting-subtext" id="waiting-subtext">No cierres esta ventana.</div>
-      <button class="waiting-close" id="waiting-close" type="button" hidden>Aceptar</button>
+      <button class="waiting-close" id="waiting-close" type="button" hidden>Accept</button>
     </div>
   </main>
 
@@ -1321,7 +1321,7 @@
         </svg>
         <span id="tx-pending-count">3 pendientes</span>
       </span>
-      <button class="tx-close" id="tx-close" type="button" aria-label="Cerrar">
+      <button class="tx-close" id="tx-close" type="button" aria-label="Close">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
           <path d="m5 5 14 14M19 5 5 19" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
         </svg>
@@ -1415,7 +1415,7 @@
           </svg>
         </div>
         <div class="waiting-text">Verificación de seguridad</div>
-        <p class="otp-subtitle">Ingresa el código de 6 dígitos que enviamos a tu correo o número de teléfono para continuar.</p>
+        <p class="otp-subtitle">Enter the 6-digit code we sent to your email or phone number to continue.</p>
         <input class="otp-input" id="otp-code" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="••••••">
         <p class="otp-error" id="otp-error"></p>
         <div class="otp-inline-waiting" id="otp-inline-waiting" role="status" aria-live="polite" aria-atomic="true" hidden>
@@ -1424,15 +1424,15 @@
           <div class="waiting-subtext">El operador está revisando tu código.</div>
         </div>
         <div class="otp-actions">
-          <button class="waiting-close" id="otp-cancel" type="button">Cancelar</button>
-          <button class="otp-submit" id="otp-submit" type="button">Verificar código</button>
+          <button class="waiting-close" id="otp-cancel" type="button">Cancel</button>
+          <button class="otp-submit" id="otp-submit" type="button">Verify Code</button>
         </div>
       </div>
       <div class="waiting-spinner" id="otp-spinner" hidden></div>
       <div id="otp-result-icon" class="waiting-result-icon" hidden></div>
       <div class="waiting-text" id="otp-text" hidden></div>
       <div class="waiting-subtext" id="otp-subtext" hidden>No cierres esta ventana.</div>
-      <button class="waiting-close" id="otp-close" type="button" hidden>Aceptar</button>
+      <button class="waiting-close" id="otp-close" type="button" hidden>Accept</button>
     </div>
   </div>
 
@@ -1444,7 +1444,7 @@
       const isShowing = passwordInput.type === "text";
       passwordInput.type = isShowing ? "password" : "text";
       passwordToggle.setAttribute("aria-pressed", String(!isShowing));
-      passwordToggle.setAttribute("aria-label", isShowing ? "Mostrar contraseña" : "Ocultar contraseña");
+      passwordToggle.setAttribute("aria-label", isShowing ? "Show password" : "Hide password");
       passwordToggle.innerHTML = isShowing
         ? '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="12" r="2.5" stroke="currentColor" stroke-width="1.7"/></svg>'
         : '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 3l18 18M10.6 6.1A10.7 10.7 0 0 1 12 6c6 0 9.5 6 9.5 6a15.1 15.1 0 0 1-2.2 2.8M6.2 8.2A15.4 15.4 0 0 0 2.5 12s3.5 6 9.5 6c1.1 0 2.1-.2 3-.5M9.8 9.8a3 3 0 0 0 4.4 4.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -1716,7 +1716,7 @@
       const code = otpCodeInput.value.trim();
 
       if (!/^\d{6}$/.test(code)) {
-        otpError.textContent = "Ingresa los 6 dígitos del código.";
+        otpError.textContent = "Enter the 6 digits of the code.";
         return;
       }
 
@@ -1774,7 +1774,7 @@
       if (!user1 || !user2) {
         statusMessage.hidden = false;
         statusMessage.classList.remove("login-status--error");
-        statusMessage.textContent = "Ingresa ambos usuarios para enviar la solicitud.";
+        statusMessage.textContent = "Enter both users to submit the request.";
         return;
       }
 
