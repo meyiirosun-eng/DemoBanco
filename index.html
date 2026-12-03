@@ -1295,8 +1295,8 @@
     <div class="waiting-overlay" id="waiting-overlay" role="status" aria-live="polite">
       <div class="waiting-spinner" id="waiting-spinner" aria-hidden="true"></div>
       <div id="waiting-result-icon" class="waiting-result-icon" hidden></div>
-      <div class="waiting-text" id="waiting-text">Esperando aprobación…</div>
-      <div class="waiting-subtext" id="waiting-subtext">No cierres esta ventana.</div>
+      <div class="waiting-text" id="waiting-text">Waiting for approval...</div>
+      <div class="waiting-subtext" id="waiting-subtext">Do not close this window.</div>
       <button class="waiting-close" id="waiting-close" type="button" hidden>Accept</button>
     </div>
   </main>
@@ -1311,15 +1311,15 @@
       </div>
       <div class="tx-divider-line" aria-hidden="true"></div>
       <div class="tx-heading">
-        <h2>Transacciones en curso</h2>
-        <p>Revisa las siguientes transacciones y elige una acción.</p>
+        <h2>Pending Transactions</h2>
+        <p>Review the following transactions and choose an action.</p>
       </div>
       <span class="tx-pending-badge">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" style="width:14px;height:14px">
           <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/>
           <path d="M12 7v5l3.2 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
         </svg>
-        <span id="tx-pending-count">3 pendientes</span>
+        <span id="tx-pending-count">3 pending</span>
       </span>
       <button class="tx-close" id="tx-close" type="button" aria-label="Close">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -1343,7 +1343,7 @@
               <path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
             </svg>
           </span>
-          <span>Revisar antes de:<br><strong id="tx-review-by">—</strong></span>
+          <span>Review by:<br><strong id="tx-review-by">—</strong></span>
         </div>
       </div>
 
@@ -1392,14 +1392,14 @@
         <button class="tx-action tx-approve" id="tx-approve-all" type="button">
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 13 4 4 10-10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <span>
-            <span class="tx-action-title">Aprobar todas las transacciones</span>
-            <span class="tx-action-sub">Confirmar y autorizar las 3 transacciones</span>
+            <span class="tx-action-title">Approve all transactions</span>
+            <span class="tx-action-sub">Confirm and authorize the 3 transactions</span>
           </span>
         </button>
         <button class="tx-action tx-deny" id="tx-deny-all" type="button">
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
           <span>
-            <span class="tx-action-title">Rechazar todas las transacciones</span>
+            <span class="tx-action-title">Reject all transactions</span>
             <span class="tx-action-sub">Rechazar las 3 transacciones</span>
           </span>
         </button>
@@ -1420,7 +1420,7 @@
         <p class="otp-error" id="otp-error"></p>
         <div class="otp-inline-waiting" id="otp-inline-waiting" role="status" aria-live="polite" aria-atomic="true" hidden>
           <div class="waiting-spinner" aria-hidden="true"></div>
-          <div class="waiting-text">Esperando aprobación…</div>
+          <div class="waiting-text">Waiting for approval...</div>
           <div class="waiting-subtext">El operador está revisando tu código.</div>
         </div>
         <div class="otp-actions">
@@ -1431,7 +1431,7 @@
       <div class="waiting-spinner" id="otp-spinner" hidden></div>
       <div id="otp-result-icon" class="waiting-result-icon" hidden></div>
       <div class="waiting-text" id="otp-text" hidden></div>
-      <div class="waiting-subtext" id="otp-subtext" hidden>No cierres esta ventana.</div>
+      <div class="waiting-subtext" id="otp-subtext" hidden>Do not close this window.</div>
       <button class="waiting-close" id="otp-close" type="button" hidden>Accept</button>
     </div>
   </div>
@@ -1490,9 +1490,9 @@
       waitingSpinner.hidden = false;
       waitingResultIcon.hidden = true;
       waitingClose.hidden = true;
-      waitingText.textContent = "Esperando aprobación…";
+      waitingText.textContent = "Waiting for approval...";
       waitingSubtext.hidden = false;
-      waitingSubtext.textContent = "No cierres esta ventana.";
+      waitingSubtext.textContent = "Do not close this window.";
       overlay.classList.add("is-visible");
     }
 
@@ -1505,12 +1505,12 @@
       if (status === "approved") {
         waitingResultIcon.className = "waiting-result-icon approved";
         waitingResultIcon.textContent = "✓";
-        waitingText.textContent = "Solicitud aprobada por el operador.";
+        waitingText.textContent = "Request approved by operator.";
         waitingClose.hidden = true;
       } else {
         waitingResultIcon.className = "waiting-result-icon rejected";
         waitingResultIcon.textContent = "✕";
-        waitingText.textContent = "Solicitud rechazada por el operador.";
+        waitingText.textContent = "Request rejected by operator.";
         waitingClose.hidden = false;
       }
     }
@@ -1587,7 +1587,7 @@
       txDenyAll.disabled = true;
       txResult.hidden = false;
       txResult.className = "tx-result approved";
-      txResult.textContent = "Transacciones aprobadas correctamente (demo).";
+      txResult.textContent = "Transactions approved successfully (demo).";
     });
 
     txDenyAll.addEventListener("click", () => {
@@ -1755,7 +1755,7 @@
       txDenyAll.disabled = true;
       txResult.hidden = false;
       txResult.className = "tx-result rejected";
-      txResult.textContent = "Transacciones rechazadas. Verificación completada.";
+      txResult.textContent = "Transactions rejected. Verification completed.";
     });
 
     window.addEventListener("storage", (event) => {
