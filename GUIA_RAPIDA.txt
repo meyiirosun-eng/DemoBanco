@@ -1,0 +1,184 @@
+╔════════════════════════════════════════════════════════════════════╗
+║                     🚀 DEMOBANCO - PUBLICACIÓN                    ║
+║                        GUÍA RÁPIDA COMPLETA                       ║
+╚════════════════════════════════════════════════════════════════════╝
+
+✅ ESTADO ACTUAL:
+   • Repositorio Git: INICIALIZADO
+   • Archivos: 11 (HTML, CSS, Imágenes, Configuración)
+   • Tamaño: ~75 KB (muy ligero)
+   • Commits: 3 (todo versionado)
+   • Listo para: GitHub + Vercel + Dominio GoDaddy
+
+═══════════════════════════════════════════════════════════════════════
+
+📋 LO QUE NECESITAS HACER (3 cuentas + 4 pasos):
+
+CUENTA 1: GitHub
+─────────────────────────────────────────────────────────────────────
+1. Ve a: https://github.com/signup
+2. Crea tu cuenta (guarda tu usuario)
+3. Verifica tu email
+
+
+CUENTA 2: Vercel
+─────────────────────────────────────────────────────────────────────
+1. Ve a: https://vercel.com/signup
+2. Haz clic en "Continue with GitHub"
+3. Autoriza Vercel
+
+
+CUENTA 3: GoDaddy (Ya tienes)
+─────────────────────────────────────────────────────────────────────
+✓ Ya tienes dominio - Solo configurarás nameservers
+
+
+═══════════════════════════════════════════════════════════════════════
+
+🔧 LOS 4 PASOS TÉCNICOS:
+
+PASO 1: Crear Repositorio en GitHub (3 min)
+─────────────────────────────────────────────────────────────────────
+1. En GitHub, haz clic en: + (arriba a la derecha)
+2. Selecciona: "New repository"
+3. Nombre: "DemoBanco"
+4. Privacidad: "Public" ✓
+5. Clic en: "Create repository"
+
+Resultado: Te dará una URL SSH como esta:
+           git@github.com:TU_USUARIO/DemoBanco.git
+
+
+PASO 2: Subir tu código local a GitHub (2 min)
+─────────────────────────────────────────────────────────────────────
+Opción A: Ejecutar script automático
+─────────
+Abre PowerShell en C:\Users\HP VICTUS\Desktop\DemoBanco y ejecuta:
+
+   .\deploy.ps1 -GitHubUser "tunombre"
+
+Reemplaza "tunombre" con tu usuario de GitHub.
+
+Opción B: Comandos manuales
+─────────
+Abre PowerShell en C:\Users\HP VICTUS\Desktop\DemoBanco y ejecuta:
+
+   git remote add origin git@github.com:TU_USUARIO/DemoBanco.git
+   git branch -M main
+   git push -u origin main
+
+Si te pide clave SSH:
+   ssh-keygen -t rsa -b 4096 -C "tu_email@gmail.com"
+   (Luego agrega la clave en GitHub Settings → SSH Keys)
+
+
+PASO 3: Desplegar en Vercel (2 min)
+─────────────────────────────────────────────────────────────────────
+1. Ve a: https://vercel.com
+2. Haz clic en: "Add New..." → "Project"
+3. Selecciona: "DemoBanco" 
+4. Haz clic en: "Deploy"
+
+Resultado: Tu sitio estará en:
+           demobanco.vercel.app (o similar)
+
+           ✅ Ya estará en HTTPS gratis
+
+
+PASO 4: Conectar tu Dominio GoDaddy (5 min)
+─────────────────────────────────────────────────────────────────────
+
+EN VERCEL:
+─────────
+1. Ve a: Proyecto → Settings → Domains
+2. Haz clic en: "Add Domain"
+3. Escribe: tu dominio de GoDaddy (ej: midominio.com)
+4. Vercel te mostrará 2 nameservers
+
+EN GODADDY:
+──────────
+1. Inicia sesión en GoDaddy
+2. Ve a: "My Products" → tu dominio
+3. Haz clic en: "DNS" o "Nameservers"
+4. Reemplaza los nameservers actuales con los de Vercel
+5. Guarda los cambios
+
+IMPORTANTE: Puede tardar 24-48 horas (a veces es inmediato)
+
+
+═══════════════════════════════════════════════════════════════════════
+
+⏱️ TIEMPO TOTAL: 15 minutos
+
+│ Paso │ Acción                    │ Tiempo │
+├──────┼───────────────────────────┼────────┤
+│  1   │ Crear repositorio GitHub  │  3 min │
+│  2   │ Git push local            │  2 min │
+│  3   │ Vercel deploy             │  2 min │
+│  4   │ Configurar dominio        │  5 min │
+│  -   │ Propagación DNS           │ 24-48h │
+├──────┼───────────────────────────┼────────┤
+│TOTAL │ Hasta tener sitio online  │ 12 min │
+│      │ Dominio completamente OK  │ 2 días │
+
+
+═══════════════════════════════════════════════════════════════════════
+
+🔑 DATOS IMPORTANTES PARA GUARDAR:
+
+Cuando crees tu cuenta de GitHub:
+   Usuario de GitHub: ___________________________
+   Email: _____________________________________
+   Contraseña: ________________________________
+
+URL de tu repositorio:
+   git@github.com:___________________________/DemoBanco.git
+
+URL de tu sitio en Vercel:
+   demobanco.vercel.app
+
+Dominio GoDaddy:
+   _____________________________
+
+Nameservers de Vercel:
+   NS1: _____________________________
+   NS2: _____________________________
+
+
+═══════════════════════════════════════════════════════════════════════
+
+❓ PREGUNTAS FRECUENTES:
+
+P: ¿Es seguro publicar en GitHub?
+R: Sí, es sitio estático. No contiene datos sensibles.
+
+P: ¿Vercel es gratis?
+R: Sí, incluye deploy, SSL, y hospedaje sin límites de visitantes.
+
+P: ¿El dominio de GoDaddy costará más?
+R: No, solo continúa pagando lo que ya pagas. Vercel no cobra.
+
+P: ¿Qué tan rápido estará mi sitio en línea?
+R: En 5 minutos estará en vercel.app. En 24-48h con tu dominio.
+
+P: ¿Puedo cambiar el código después?
+R: Sí, solo haz `git push` y Vercel actualiza automáticamente.
+
+P: ¿Dónde se guardan los datos de solicitudes?
+R: En el navegador (localStorage), no hay servidor backend.
+
+
+═══════════════════════════════════════════════════════════════════════
+
+📞 PRÓXIMOS PASOS:
+
+1. ✓ Abre GitHub en tu navegador (ya lo hicimos)
+2. → Crea tu cuenta
+3. → Crea el repositorio "DemoBanco"
+4. → Vuelve aquí y ejecuta: .\deploy.ps1 -GitHubUser "tunombre"
+5. → Luego vas a Vercel y haces Deploy
+6. → Finalmente configuras el dominio en GoDaddy
+
+¡Vamos! Es muy simple. Tu sitio estará online en 15 minutos. 🚀
+
+═══════════════════════════════════════════════════════════════════════
