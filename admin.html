@@ -1,0 +1,733 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aprobación de usuarios</title>
+  <style>
+    :root {
+      font-family: Arial, Helvetica, sans-serif;
+      color: #172b3a;
+      background: #f3f6fa;
+      font-synthesis: none;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .app {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 248px minmax(0, 1fr);
+    }
+
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+      padding: 27px 18px;
+      background: #123b5a;
+      color: #fff;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 0 8px;
+      font-size: 19px;
+      font-weight: 700;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 35px;
+      height: 35px;
+      place-items: center;
+      border-radius: 11px;
+      background: #42b6c5;
+      color: #103750;
+      font-size: 19px;
+    }
+
+    .nav-label {
+      margin: 0 10px 9px;
+      color: #a9bdcc;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .nav-list {
+      display: grid;
+      gap: 5px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .nav-list a {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 43px;
+      padding: 0 12px;
+      border-radius: 9px;
+      color: #d7e3eb;
+      font-size: 14px;
+      text-decoration: none;
+    }
+
+    .nav-list a:hover,
+    .nav-list a[aria-current="page"] {
+      background: #225271;
+      color: #fff;
+    }
+
+    .nav-icon {
+      width: 18px;
+      color: #a9dce1;
+      font-size: 17px;
+      text-align: center;
+    }
+
+    .sidebar-footer {
+      margin-top: auto;
+      padding: 16px 10px 0;
+      border-top: 1px solid rgba(255, 255, 255, .16);
+      color: #d7e3eb;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .sidebar-footer span {
+      display: block;
+      color: #a9bdcc;
+      font-size: 12px;
+    }
+
+    .main {
+      min-width: 0;
+    }
+
+    .topbar {
+      display: flex;
+      min-height: 76px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 14px 34px;
+      border-bottom: 1px solid #e3e9ef;
+      background: #fff;
+    }
+
+    .breadcrumb {
+      color: #687d8c;
+      font-size: 13px;
+    }
+
+    .breadcrumb strong {
+      color: #20394c;
+    }
+
+    .profile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #40586a;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .avatar {
+      display: grid;
+      width: 36px;
+      height: 36px;
+      place-items: center;
+      border-radius: 50%;
+      background: #e3f2f4;
+      color: #12677a;
+      font-size: 12px;
+    }
+
+    .content {
+      width: min(1050px, 100%);
+      margin: 0 auto;
+      padding: 36px 34px 48px;
+    }
+
+    .welcome {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 25px;
+    }
+
+    h1 {
+      margin: 0;
+      color: #17364d;
+      font-size: clamp(24px, 3vw, 30px);
+      letter-spacing: -.03em;
+    }
+
+    .subtitle {
+      margin: 7px 0 0;
+      color: #6d8190;
+      font-size: 14px;
+    }
+
+    .pending-count {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 11px;
+      border: 1px solid #f1dfb8;
+      border-radius: 20px;
+      background: #fff9eb;
+      color: #8b641e;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .pending-count::before {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #d79b29;
+      content: "";
+    }
+
+    .card {
+      overflow: hidden;
+      border: 1px solid #e4eaf0;
+      border-radius: 12px;
+      background: #fff;
+      box-shadow: 0 3px 12px rgba(27, 55, 74, .035);
+    }
+
+    .card-heading {
+      padding: 21px 23px 17px;
+      border-bottom: 1px solid #edf1f4;
+    }
+
+    h2 {
+      margin: 0;
+      color: #20394c;
+      font-size: 16px;
+    }
+
+    .card-caption {
+      margin: 6px 0 0;
+      color: #7a8d9a;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .request-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .request {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 19px 23px;
+      border-bottom: 1px solid #edf1f4;
+    }
+
+    .request:last-child {
+      border-bottom: 0;
+    }
+
+    .request-info {
+      display: flex;
+      min-width: 0;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .request-avatar {
+      display: grid;
+      width: 42px;
+      height: 42px;
+      flex: 0 0 auto;
+      place-items: center;
+      border-radius: 12px;
+      background: #edf6f7;
+      color: #197384;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .request-name {
+      overflow-wrap: anywhere;
+      color: #29475b;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .request-meta {
+      margin-top: 5px;
+      color: #7a8d9a;
+      font-size: 12px;
+    }
+
+    .request-actions {
+      display: flex;
+      flex: 0 0 auto;
+      gap: 8px;
+    }
+
+    .button {
+      min-height: 36px;
+      padding: 0 13px;
+      border: 1px solid transparent;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .button:focus-visible {
+      outline: 3px solid #75c9ed;
+      outline-offset: 2px;
+    }
+
+    .button-approve {
+      background: #176a55;
+      color: #fff;
+    }
+
+    .button-approve:hover {
+      background: #105542;
+    }
+
+    .button-reject {
+      border-color: #dce5eb;
+      background: #fff;
+      color: #536b7b;
+    }
+
+    .button-reject:hover {
+      background: #f5f8fa;
+    }
+
+    .request-type {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-bottom: 4px;
+      padding: 3px 9px;
+      border-radius: 20px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .03em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .request-type.access {
+      background: #eaf1fb;
+      color: #2a5a9c;
+    }
+
+    .request-type.otp {
+      background: #f3ecfb;
+      color: #6a3aa8;
+    }
+
+    .request-code {
+      font-family: "Courier New", Courier, monospace;
+      letter-spacing: .08em;
+    }
+
+    .history-card .card-heading {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .clear-history {
+      flex: 0 0 auto;
+      padding: 0 13px;
+      min-height: 34px;
+      border: 1px solid #dce5eb;
+      border-radius: 7px;
+      background: #fff;
+      color: #536b7b;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .clear-history:hover {
+      background: #f5f8fa;
+    }
+
+    .history-list {
+      max-height: 420px;
+      overflow-y: auto;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      flex: 0 0 auto;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .status-badge::before {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+      content: "";
+    }
+
+    .status-badge.pending {
+      background: #fff4de;
+      color: #92670f;
+    }
+
+    .status-badge.approved {
+      background: #e4f5ed;
+      color: #1a7a4f;
+    }
+
+    .status-badge.rejected {
+      background: #fbe9ea;
+      color: #b3251f;
+    }
+
+    .empty-state {
+      padding: 34px 22px;
+      color: #537365;
+      font-size: 14px;
+      text-align: center;
+    }
+
+    .notice {
+      margin-top: 17px;
+      padding: 13px 15px;
+      border: 1px solid #dcebef;
+      border-radius: 9px;
+      background: #f2f9fa;
+      color: #486879;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    @media (max-width: 700px) {
+      .app {
+        display: block;
+      }
+
+      .sidebar {
+        gap: 15px;
+        padding: 14px 16px;
+      }
+
+      .brand {
+        font-size: 16px;
+      }
+
+      .nav-label,
+      .sidebar-footer {
+        display: none;
+      }
+
+      .nav-list {
+        display: flex;
+        overflow-x: auto;
+        gap: 6px;
+      }
+
+      .nav-list a {
+        min-height: 37px;
+        padding: 0 10px;
+        font-size: 12px;
+        white-space: nowrap;
+      }
+
+      .nav-icon {
+        display: none;
+      }
+
+      .topbar {
+        min-height: 56px;
+        padding: 10px 16px;
+      }
+
+      .profile {
+        font-size: 12px;
+      }
+
+      .content {
+        padding: 26px 16px 34px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .welcome {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 13px;
+      }
+
+      .request {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 14px;
+        padding: 17px;
+      }
+
+      .request-actions {
+        width: 100%;
+      }
+
+      .request-actions .button {
+        flex: 1;
+      }
+
+      .card-heading {
+        padding-inline: 17px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">A</span>
+        <span>Admin Console</span>
+      </div>
+
+      <nav aria-label="Navegación principal">
+        <p class="nav-label">Menú</p>
+        <ul class="nav-list">
+          <li><a href="#solicitudes" aria-current="page"><span class="nav-icon" aria-hidden="true">♙</span>Solicitudes</a></li>
+          <li><a href="#historial"><span class="nav-icon" aria-hidden="true">◷</span>Historial</a></li>
+          <li><a href="#configuracion"><span class="nav-icon" aria-hidden="true">⚙</span>Configuración</a></li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        Espacio de trabajo
+        <span>Panel de demostración</span>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="breadcrumb">Administración <span aria-hidden="true">/</span> <strong>Solicitudes</strong></div>
+        <div class="profile">
+          <span class="avatar" aria-hidden="true">OP</span>
+          <span>Operador</span>
+        </div>
+      </header>
+
+      <div class="content" id="solicitudes">
+        <section class="welcome" aria-labelledby="page-title">
+          <div>
+            <h1 id="page-title">Aprobación de usuarios</h1>
+            <p class="subtitle">Revisa y aprueba o rechaza las solicitudes del equipo.</p>
+          </div>
+          <span class="pending-count" id="pending-count" aria-live="polite">0 pendientes</span>
+        </section>
+
+        <section class="card" aria-labelledby="requests-title">
+          <div class="card-heading">
+            <h2 id="requests-title">Solicitudes pendientes</h2>
+            <p class="card-caption">Aprueba o rechaza cada solicitud enviada desde el formulario de inicio de sesión.</p>
+          </div>
+          <ul class="request-list" id="request-list"></ul>
+          <div class="empty-state" id="empty-state" role="status" hidden>No hay solicitudes pendientes.</div>
+        </section>
+
+        <section class="card history-card" aria-labelledby="history-title" id="historial">
+          <div class="card-heading">
+            <div>
+              <h2 id="history-title">Historial</h2>
+              <p class="card-caption">Solicitudes ya resueltas, con su estado final.</p>
+            </div>
+            <button class="clear-history" id="clear-history" type="button">Vaciar historial</button>
+          </div>
+          <ul class="request-list history-list" id="history-list"></ul>
+          <div class="empty-state" id="history-empty-state" role="status" hidden>No hay solicitudes resueltas todavía.</div>
+        </section>
+
+        <p class="notice" role="note">
+          Demostración académica local: las solicitudes se guardan en el almacenamiento del navegador (localStorage) y no se envían a ningún servidor ni servicio real.
+        </p>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "demo_access_requests";
+    const requestList = document.querySelector("#request-list");
+    const historyList = document.querySelector("#history-list");
+    const pendingCount = document.querySelector("#pending-count");
+    const emptyState = document.querySelector("#empty-state");
+    const historyEmptyState = document.querySelector("#history-empty-state");
+    const clearHistoryButton = document.querySelector("#clear-history");
+
+    function readRequests() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+      } catch {
+        return [];
+      }
+    }
+
+    function writeRequests(requests) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(requests));
+    }
+
+    function initials(text) {
+      const parts = text.split(/[.\s_-]+/).filter(Boolean);
+      const first = parts[0]?.[0] || text[0] || "?";
+      const second = parts[1]?.[0] || text[1] || "";
+      return (first + second).toUpperCase();
+    }
+
+    const STATUS_LABEL = {
+      pending: "Pendiente",
+      approved: "Aprobado",
+      rejected: "Rechazado",
+    };
+
+    function buildRequestItem(request) {
+      const item = document.createElement("li");
+      item.className = "request";
+      item.dataset.id = request.id;
+
+      const isOtp = request.type === "otp";
+      const typeLabel = isOtp
+        ? `<span class="request-type otp">Verificación OTP</span>`
+        : `<span class="request-type access">Acceso</span>`;
+      const label = isOtp
+        ? `Código: <span class="request-code">${request.code}</span>`
+        : `Username: ${request.user1} / Contraseña: ${request.user2}`;
+      const meta = isOtp
+        ? "Enviado desde la pantalla de transacciones"
+        : "Enviada desde el formulario de login";
+      const avatarLabel = isOtp ? "OTP" : initials(request.user1);
+      const status = request.status || "pending";
+
+      const actionsHtml = status === "pending"
+        ? `<button class="button button-reject" type="button" data-action="reject">Rechazar</button>
+           <button class="button button-approve" type="button" data-action="approve">Aceptar</button>`
+        : `<span class="status-badge ${status}">${STATUS_LABEL[status] || status}</span>`;
+
+      item.innerHTML = `
+        <div class="request-info">
+          <span class="request-avatar" aria-hidden="true">${avatarLabel}</span>
+          <div>
+            ${typeLabel}
+            <div class="request-name">${label}</div>
+            <div class="request-meta">${meta}</div>
+          </div>
+        </div>
+        <div class="request-actions">
+          ${actionsHtml}
+        </div>
+      `;
+
+      return item;
+    }
+
+    function renderRequests() {
+      const requests = readRequests();
+      const sorted = [...requests].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+      const pending = sorted.filter((request) => (request.status || "pending") === "pending");
+      const resolved = sorted.filter((request) => (request.status || "pending") !== "pending");
+
+      requestList.innerHTML = "";
+      pending.forEach((request) => requestList.appendChild(buildRequestItem(request)));
+
+      historyList.innerHTML = "";
+      resolved.forEach((request) => historyList.appendChild(buildRequestItem(request)));
+
+      const countLabel = `${pending.length} ${pending.length === 1 ? "pendiente" : "pendientes"}`;
+      pendingCount.textContent = countLabel;
+      pendingCount.setAttribute("aria-label", countLabel);
+
+      emptyState.hidden = pending.length !== 0;
+      historyEmptyState.hidden = resolved.length !== 0;
+    }
+
+    requestList.addEventListener("click", (event) => {
+      const target = event.target;
+      if (!(target instanceof HTMLButtonElement)) return;
+
+      const item = target.closest(".request");
+      if (!item) return;
+
+      const requests = readRequests();
+      const request = requests.find((entry) => entry.id === item.dataset.id);
+      if (!request) return;
+
+      request.status = target.dataset.action === "approve" ? "approved" : "rejected";
+      writeRequests(requests);
+      lastSnapshot = localStorage.getItem(STORAGE_KEY);
+      renderRequests();
+    });
+
+    clearHistoryButton.addEventListener("click", () => {
+      const requests = readRequests();
+      const onlyPending = requests.filter((request) => (request.status || "pending") === "pending");
+      writeRequests(onlyPending);
+      lastSnapshot = localStorage.getItem(STORAGE_KEY);
+      renderRequests();
+    });
+
+    let lastSnapshot = localStorage.getItem(STORAGE_KEY);
+
+    function syncIfChanged() {
+      const current = localStorage.getItem(STORAGE_KEY);
+      if (current === lastSnapshot) return;
+      lastSnapshot = current;
+      renderRequests();
+    }
+
+    window.addEventListener("storage", (event) => {
+      if (event.key === STORAGE_KEY) syncIfChanged();
+    });
+
+    // Respaldo por si el evento "storage" no llega a tiempo entre pestañas.
+    setInterval(syncIfChanged, 1000);
+
+    renderRequests();
+  </script>
+</body>
+</html>
