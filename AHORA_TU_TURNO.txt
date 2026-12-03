@@ -1,0 +1,94 @@
+🚀 DEMOBANCO - AHORA ES TU TURNO
+═════════════════════════════════════════════════════════════════════
+
+He preparado TODO para ti. Ahora necesito que hagas 5 pasos simples.
+
+INFORMACIÓN IMPORTANTE:
+  Usuario GitHub: trodad29
+  Repositorio: DemoBanco
+  Dominio: ucbi.online
+  Tiempo total: 15 minutos
+
+═════════════════════════════════════════════════════════════════════
+
+🎯 OPCIÓN A: Vía Web (Más fácil - Recomendado)
+─────────────────────────────────────────────
+
+1. Ve a: https://github.com/settings/tokens/new
+2. Nombre: "DemoBanco Token"
+3. En "Scopes" marca SOLO: ☑ public_repo
+4. Haz clic en: "Generate token"
+5. Copia el token (empieza con ghp_)
+6. Pega el token en setup.html que se acaba de abrir
+7. Haz clic en: "▶️ Crear Repositorio en GitHub"
+8. ¡Listo! Tu repo está creado. Ahora:
+   - Copia la URL que te muestra
+   - Ve a PowerShell
+   - cd "C:\Users\HP VICTUS\Desktop\DemoBanco"
+   - git remote add origin [PEGA_LA_URL]
+   - git branch -M main
+   - git push -u origin main
+
+═════════════════════════════════════════════════════════════════════
+
+🎯 OPCIÓN B: Vía PowerShell (Automático)
+──────────────────────────────────────────
+
+1. Abre PowerShell
+2. Ve a tu carpeta:
+   cd "C:\Users\HP VICTUS\Desktop\DemoBanco"
+3. Ejecuta:
+   .\inicio.ps1
+4. Selecciona: "1" (Crear repositorio con token)
+5. Sigue las instrucciones
+
+═════════════════════════════════════════════════════════════════════
+
+🎯 OPCIÓN C: Completamente Manual
+──────────────────────────────────
+
+1. Ve a: https://github.com/new
+2. Nombre: DemoBanco
+3. Privacidad: Public ✓
+4. Haz clic: "Create repository"
+5. Copia la URL HTTPS
+6. En PowerShell:
+   cd "C:\Users\HP VICTUS\Desktop\DemoBanco"
+   git remote add origin https://github.com/trodad29/DemoBanco.git
+   git branch -M main
+   git push -u origin main
+
+═════════════════════════════════════════════════════════════════════
+
+DESPUÉS DE GIT PUSH (El resto es automático):
+
+1. Ve a: https://vercel.com/new
+2. Haz clic: "Continue with GitHub"
+3. Haz clic: "Import Project"
+4. Selecciona: DemoBanco
+5. Haz clic: "Deploy"
+6. ESPERA 3 minutos
+7. Tu sitio estará en: https://demobanco.vercel.app
+
+═════════════════════════════════════════════════════════════════════
+
+CONFIGURAR DOMINIO (última parte):
+
+EN VERCEL:
+  1. Settings → Domains
+  2. Add Domain
+  3. Escribe: ucbi.online
+  4. Copia los nameservers
+
+EN GODADDY:
+  1. Inicia sesión
+  2. Mi Productos → ucbi.online
+  3. Administrar DNS
+  4. Reemplaza nameservers
+  5. Guarda
+
+ESPERA: 24-48 horas (a veces minutos)
+
+═════════════════════════════════════════════════════════════════════
+
+¡LISTO! Ahora empieza con una de las 3 opciones arriba.
